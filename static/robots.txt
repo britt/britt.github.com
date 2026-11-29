@@ -1,48 +1,42 @@
 # robots.txt for brittcrawford.com
 #
-# Policy: everything on this site is public and may be crawled, indexed,
-# cited, and used for AI training and AI search. /llms.txt is published for
-# exactly that audience.
+# Content Signals (https://contentsignals.org/) declare how this site's
+# content may be used once accessed:
+#   search=yes    build a search index and show links and excerpts
+#   ai-input=yes  use as input to an AI answer (RAG, grounding) - /llms.txt
+#                 exists precisely so agents can do this
+#   ai-train=no   do not train or fine-tune models on it
 #
-# AI crawlers are listed by name so the policy is explicit rather than
-# inferred from the wildcard. A crawler that matches a named group ignores
-# the `*` group, so each group carries its own rule. To opt a crawler out,
-# change its `Allow: /` to `Disallow: /`.
+# The rules below enforce that: crawlers that exist only to collect training
+# data are disallowed, and AI search and user-initiated fetchers are allowed.
+# A crawler that matches a named group ignores the `*` group, so each group
+# carries its own Content-Signal and rule.
 
-# OpenAI
+# AI training crawlers: ai-train=no
 User-agent: GPTBot
-User-agent: OAI-SearchBot
-User-agent: ChatGPT-User
-Allow: /
-
-# Anthropic
 User-agent: ClaudeBot
-User-agent: Claude-SearchBot
-User-agent: Claude-User
 User-agent: Claude-Web
 User-agent: anthropic-ai
-Allow: /
-
-# Google (Gemini training and grounding; Googlebot search is under `*`)
 User-agent: Google-Extended
-Allow: /
-
-# Apple (Apple Intelligence training; Applebot search is under `*`)
 User-agent: Applebot-Extended
-Allow: /
-
-# Perplexity
-User-agent: PerplexityBot
-User-agent: Perplexity-User
-Allow: /
-
-# Common Crawl, Meta
 User-agent: CCBot
 User-agent: meta-externalagent
+Content-Signal: ai-train=no, search=yes, ai-input=yes
+Disallow: /
+
+# AI search and user-initiated fetchers: ai-input=yes
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: Claude-SearchBot
+User-agent: Claude-User
+User-agent: PerplexityBot
+User-agent: Perplexity-User
+Content-Signal: ai-train=no, search=yes, ai-input=yes
 Allow: /
 
-# Everyone else
+# Everyone else, including Googlebot and Applebot search
 User-agent: *
+Content-Signal: ai-train=no, search=yes, ai-input=yes
 Allow: /
 
 Sitemap: https://brittcrawford.com/sitemap.xml
