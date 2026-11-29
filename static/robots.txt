@@ -1,1 +1,9 @@
+# Content Signals (https://contentsignals.org/) declare how this site's
+# content may be used once accessed:
+#   search=yes    build a search index and show links and excerpts
+#   ai-input=yes  use as input to an AI answer (RAG, grounding) - /llms.txt
+#                 exists precisely so agents can do this
+#   ai-train=no   do not train or fine-tune models on it
 User-agent: *
+Content-Signal: ai-train=no, search=yes, ai-input=yes
+Allow: /
