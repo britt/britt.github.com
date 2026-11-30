@@ -20,10 +20,15 @@
 
 /* .ds-profile puts the portrait beside the name, which is right in a full-width
    masthead and wrong in a 300px rail. In the rail it stacks and left-aligns —
-   what the design system means by ProfileHeader align="start". */
+   what the design system means by ProfileHeader align="start".
+
+   text-align is reset too: utilities.css centres .ds-profile's text under
+   640px, and without this the name centred itself inside a column whose
+   width was set by the wrapping tagline below it. */
 .home__profile {
   grid-template-columns: 1fr;
   justify-items: start;
+  text-align: start;
   gap: var(--space-5);
   padding-block: 0 var(--space-7);
 }
